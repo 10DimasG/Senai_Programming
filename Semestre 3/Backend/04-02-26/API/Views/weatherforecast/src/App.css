@@ -1,0 +1,11 @@
+.root{
+  display: flex;
+  flex-wrap: wrap;  
+  align-items: center;
+  
+  
+}
+.Container{
+  gap: 20xp
+  ;
+}

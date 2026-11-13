@@ -1,0 +1,90 @@
+@page
+@model Veiculos.Pages.NarutoPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].NomePersonagem)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Cla)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].MelhorJutsu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Vila)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Rank)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].ChakraNature)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Sensei)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Idade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].JutsuSecundario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Naruto[0].Frase)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Naruto) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.NomePersonagem)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Cla)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MelhorJutsu)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Vila)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Rank)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ChakraNature)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Sensei)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Idade)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.JutsuSecundario)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Frase)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

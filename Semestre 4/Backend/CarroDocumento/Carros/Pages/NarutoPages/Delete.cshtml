@@ -1,0 +1,158 @@
+```html
+@page
+@model Veiculos.Pages.NarutoPages.DeleteModel
+
+@{
+    ViewData["Title"] = "Excluir Personagem";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="text-center mb-4">
+                <h1 class="fw-bold text-danger">Excluir Personagem</h1>
+                <p class="text-muted">
+                    Você está prestes a excluir este personagem.
+                </p>
+            </div>
+
+            <div class="alert alert-warning text-center">
+                <strong>Atenção!</strong> Esta ação não poderá ser desfeita.
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.NomePersonagem)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.NomePersonagem)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Cla)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Cla)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.MelhorJutsu)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.MelhorJutsu)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.JutsuSecundario)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.JutsuSecundario)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Vila)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Vila)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Rank)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Rank)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.ChakraNature)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.ChakraNature)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Sensei)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Sensei)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Idade)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Idade)
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="border rounded p-3 h-100">
+                        <h6 class="text-muted mb-1">
+                            @Html.DisplayNameFor(model => model.Naruto.Frase)
+                        </h6>
+                        <p class="fw-bold mb-0">
+                            @Html.DisplayFor(model => model.Naruto.Frase)
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form method="post" class="mt-5">
+                <input type="hidden" asp-for="Naruto.Id" />
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <a asp-page="./Index" class="btn btn-outline-secondary">
+                        Cancelar e Voltar
+                    </a>
+
+                    <button type="submit" class="btn btn-danger px-4">
+                        Excluir Personagem
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+```

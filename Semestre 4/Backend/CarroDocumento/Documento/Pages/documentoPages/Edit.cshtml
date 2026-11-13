@@ -1,0 +1,45 @@
+@page
+@model Documento.Pages.documentoPages.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>documento</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Documento.id" />
+            <div class="form-group">
+                <label asp-for="Documento.Nome" class="control-label"></label>
+                <input asp-for="Documento.Nome" class="form-control" />
+                <span asp-validation-for="Documento.Nome" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Documento.DataNascimento" class="control-label"></label>
+                <input asp-for="Documento.DataNascimento" class="form-control" />
+                <span asp-validation-for="Documento.DataNascimento" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Documento.Cpf" class="control-label"></label>
+                <input asp-for="Documento.Cpf" class="form-control" />
+                <span asp-validation-for="Documento.Cpf" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

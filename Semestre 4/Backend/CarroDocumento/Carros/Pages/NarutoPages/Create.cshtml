@@ -1,0 +1,79 @@
+@page
+@model Veiculos.Pages.NarutoPages.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Naruto</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Naruto.NomePersonagem" class="control-label"></label>
+                <input asp-for="Naruto.NomePersonagem" class="form-control" />
+                <span asp-validation-for="Naruto.NomePersonagem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Cla" class="control-label"></label>
+                <input asp-for="Naruto.Cla" class="form-control" />
+                <span asp-validation-for="Naruto.Cla" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.MelhorJutsu" class="control-label"></label>
+                <input asp-for="Naruto.MelhorJutsu" class="form-control" />
+                <span asp-validation-for="Naruto.MelhorJutsu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Vila" class="control-label"></label>
+                <input asp-for="Naruto.Vila" class="form-control" />
+                <span asp-validation-for="Naruto.Vila" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Rank" class="control-label"></label>
+                <input asp-for="Naruto.Rank" class="form-control" />
+                <span asp-validation-for="Naruto.Rank" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.ChakraNature" class="control-label"></label>
+                <input asp-for="Naruto.ChakraNature" class="form-control" />
+                <span asp-validation-for="Naruto.ChakraNature" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Sensei" class="control-label"></label>
+                <input asp-for="Naruto.Sensei" class="form-control" />
+                <span asp-validation-for="Naruto.Sensei" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Idade" class="control-label"></label>
+                <input asp-for="Naruto.Idade" class="form-control" />
+                <span asp-validation-for="Naruto.Idade" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.JutsuSecundario" class="control-label"></label>
+                <input asp-for="Naruto.JutsuSecundario" class="form-control" />
+                <span asp-validation-for="Naruto.JutsuSecundario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Naruto.Frase" class="control-label"></label>
+                <input asp-for="Naruto.Frase" class="form-control" />
+                <span asp-validation-for="Naruto.Frase" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
