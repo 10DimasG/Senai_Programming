@@ -1,45 +1,34 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace LojaCarroAPI
+var builder = WebApplication.CreateBuilder(args);
+
+// CORS
+builder.Services.AddCors(options =>
 {
-    public class Program
+    options.AddPolicy("PermitirFrontend", policy =>
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+        policy
+            .AllowAnyOrigin()
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
 
-            var connectionString = builder.Configuration.GetConnectionString("LojaCarroAPIContext")
-                ?? throw new InvalidOperationException("Connection string 'LojaCarroAPIContext' not found.");
+builder.Services.AddDbContext<LojaCarroAPIContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("LojaCarroAPIContext")
+    )
+);
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+var app = builder.Build();
+app.UseCors("PermitirFrontend");
 
-            builder.Services.AddDbContext<LojaCarroAPIContext>(options =>
-                options.UseSqlServer(connectionString));
 
-            builder.Services.AddControllers();
-            builder.Services.AddOpenApi();
+app.UseHttpsRedirection();
 
-            builder.Services.AddCors(options =>
-            {
-                options.AddPolicy("AllowAnyOrigin", builder =>
-                    builder.AllowAnyOrigin()
-                           .AllowAnyHeader()
-                           .AllowAnyMethod());
-            });
+app.UseAuthorization();
 
-            var app = builder.Build();
+app.MapControllers();
 
-            if (app.Environment.IsDevelopment())
-            {
-                app.MapOpenApi();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseCors("AllowAnyOrigin");
-
-            app.UseAuthorization();
-            app.MapControllers();
-
-            app.Run();
-        }
-    }
-}
+app.Run();

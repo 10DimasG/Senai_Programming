@@ -30,9 +30,6 @@ namespace LojaCarroAPI.Migrations
                     b.Property<int>("Ano")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("ClienteId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<string>("Modelo")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -45,8 +42,6 @@ namespace LojaCarroAPI.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("ClienteId");
 
                     b.ToTable("carro");
                 });
@@ -76,22 +71,6 @@ namespace LojaCarroAPI.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("cliente");
-                });
-
-            modelBuilder.Entity("LojaCarroAPI.carro", b =>
-                {
-                    b.HasOne("LojaCarroAPI.cliente", "Cliente")
-                        .WithMany("Carros")
-                        .HasForeignKey("ClienteId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Cliente");
-                });
-
-            modelBuilder.Entity("LojaCarroAPI.cliente", b =>
-                {
-                    b.Navigation("Carros");
                 });
 #pragma warning restore 612, 618
         }
